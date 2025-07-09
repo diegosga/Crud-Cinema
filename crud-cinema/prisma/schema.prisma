@@ -1,0 +1,65 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  
+}
+
+model Filme {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  desc        String
+  ano         Int
+  genero      String
+  classif     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("filmes")
+}
+
+model Sessao {
+  id          Int      @id @default(autoincrement())
+  dataHora    DateTime
+  salaNum        String
+  filmeNome       String
+  preco       Float
+  idioma      String
+  formato     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("sessoes")
+}
+model sala {
+  id          Int      @id @default(autoincrement())
+  numero      String
+  capacidade  String
+  tipo        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@map("salas")
+}
+
+model Ingresso{
+  id          Int      @id @default(autoincrement())
+  cliente     String
+  sessaoId    String
+  cpf         String
+  assento     String
+  pagamento   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("ingressos")
+}
